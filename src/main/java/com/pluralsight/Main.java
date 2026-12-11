@@ -14,7 +14,7 @@ public class Main {
 
         basicDataSource.setUrl("jdbc:mysql://localhost:3306/northwind");
         basicDataSource.setUsername("root");
-        basicDataSource.setPassword("yearup");
+        basicDataSource.setPassword("yearup26");
 
         Connection connection = basicDataSource.getConnection();
         System.out.println("Successfully connected to Northwind!");
@@ -27,11 +27,20 @@ public class Main {
                 products
                 """;
 
-        PreparedStatement statemnet = connection.prepareStatement(sqlAllProducts);
+        PreparedStatement statement = connection.prepareStatement(sqlAllProducts);
 
+        ResultSet resultSet = statement.executeQuery();
 
+        while (resultSet.next()) {
+
+            String productName = resultSet.getString("productName");
+
+            System.out.println(productName);
+
+        }
+        resultSet.close();
+        statement.close();
+        connection.close();
+        basicDataSource.close();
     }
-
-
-
 }
