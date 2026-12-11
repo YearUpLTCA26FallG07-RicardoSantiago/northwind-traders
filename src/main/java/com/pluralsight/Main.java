@@ -1,6 +1,8 @@
 package com.pluralsight;
 
 import org.apache.commons.dbcp2.BasicDataSource;
+
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -22,7 +24,10 @@ public class Main {
 
         String sqlAllProducts = """
                 SELECT
-                *
+                productID,
+                ProductName,
+                UnitPrice,
+                UnitsInStock
                 FROM
                 products
                 """;
@@ -33,9 +38,16 @@ public class Main {
 
         while (resultSet.next()) {
 
+            int productID = resultSet.getInt("productID");
             String productName = resultSet.getString("productName");
+            BigDecimal unitPrice = resultSet.getBigDecimal("unitPrice");
+            int unitsInStock = resultSet.getInt("unitsInStock");
 
-            System.out.println(productName);
+            System.out.printf("%-12s%d%n", "Product ID:", productID);
+            System.out.printf("%-12s%s%n", "Name:", productName);
+            System.out.printf("%-12s%.2f%n", "Price:", unitPrice);
+            System.out.printf("%-12s%d%n", "In Stock:", unitsInStock);
+            System.out.println("======================");
 
         }
         resultSet.close();
