@@ -1,10 +1,13 @@
 package com.pluralsight;
 
+import com.pluralsight.DAO.ProductDAO;
 import utils.Console;
+
+import java.sql.SQLException;
 
 public class Screens {
 
-    public static void homeScreen() {
+    public static void homeScreen() throws SQLException {
 
         int choice;
 
@@ -26,8 +29,9 @@ public class Screens {
 
             choice = Console.promptForInt("Select an option: ");
 
+
             switch (choice) {
-                case 1 -> System.out.println();//Display all products();
+                case 1 -> ProductDAO.displayAllProducts();
 
                 case 2 -> System.out.println();//Display  all customers();
 
